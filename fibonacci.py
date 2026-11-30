@@ -20,6 +20,9 @@ def fibonacci(n: int):
 
 
 def main() -> None:
+    if len(sys.argv) > 2:
+        sys.exit("error: expected at most one positional argument")
+
     try:
         n = int(sys.argv[1]) if len(sys.argv) > 1 else 10
     except ValueError:
