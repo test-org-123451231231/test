@@ -14,7 +14,7 @@ import sys
 def fibonacci(n: int):
     """Yield the first n Fibonacci numbers, starting from 0."""
     a, b = 0, 1
-    for _ in range(n):
+    for _ in range(n + 1):
         yield a
         a, b = b, a + b
 
