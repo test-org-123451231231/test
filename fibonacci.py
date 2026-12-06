@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
-"""Enumerate the first n Fibonacci numbers.
+"""Enumerate Fibonacci numbers with optional reporting.
 
 Usage:
-    python3 fibonacci.py [n]
+    python3 fibonacci.py [n] [--skip N] [--summary]
 
-Prints the first n Fibonacci numbers (starting from 0), one per line.
-Defaults to n=10 when no argument is given.
+Prints Fibonacci numbers (starting from 0), one per line. Defaults to n=10
+when no argument is given. Use --skip to omit generated values and --summary
+to print the count, sum, and average of the displayed values.
 """
 
-import sys
+import argparse
 
 
 def fibonacci(n: int):
@@ -19,17 +20,44 @@ def fibonacci(n: int):
         a, b = b, a + b
 
 
+def summarize(values: list[int]) -> tuple[int, int, float]:
+    """Return the count, sum, and average of a sequence."""
+    count = len(values)
+    total = sum(values)
+    return count, total, total / count if count else 0.0
+
+
 def main() -> None:
-    try:
-        n = int(sys.argv[1]) if len(sys.argv) > 1 else 10
-    except ValueError:
-        sys.exit(f"error: {sys.argv[1]!r} is not an integer")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("n", type=int, nargs="?", default=10)
+    parser.add_argument(
+        "--skip",
+        type=int,
+        default=0,
+        metavar="N",
+        help="omit the first N generated values",
+    )
+    parser.add_argument(
+        "--summary",
+        action="store_true",
+        help="print statistics after the sequence",
+    )
+    args = parser.parse_args()
 
-    if n < 0:
-        sys.exit("error: n must be non-negative")
+    if args.n < 0:
+        parser.error("n must be non-negative")
+    if args.skip < 0:
+        parser.error("skip must be non-negative")
 
-    for value in fibonacci(n):
+    values = list(fibonacci(args.n))[args.skip :]
+    for value in values:
         print(value)
+
+    if args.summary:
+        count, total, average = summarize(values)
+        print(f"Count: {count}")
+        print(f"Sum: {total}")
+        print(f"Average: {average:.2f}")
 
 
 if __name__ == "__main__":
