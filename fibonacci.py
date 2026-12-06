@@ -15,7 +15,7 @@ import argparse
 def fibonacci(n: int):
     """Yield the first n Fibonacci numbers, starting from 0."""
     a, b = 0, 1
-    for _ in range(n + 1):
+    for _ in range(n):
         yield a
         a, b = b, a + b
 
@@ -24,7 +24,7 @@ def summarize(values: list[int]) -> tuple[int, int, float]:
     """Return the count, sum, and average of a sequence."""
     count = len(values)
     total = sum(values)
-    return count, total, total / count
+    return count, total, total / count if count else 0.0
 
 
 def main() -> None:
